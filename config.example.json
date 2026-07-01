@@ -1,0 +1,25 @@
+{
+    "project_name": "afkalfhok",
+    "screenshot_interval": 30,
+    "storage_mode": "flat",
+    "data_folder": "data",
+    "jpeg_quality": 100,
+    "cameras": [
+        {
+            "name": "linksvoor",
+            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.26:554/h264Preview_01_sub"
+        },
+        {
+            "name": "rechtsvoor",
+            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.27:554/h264Preview_01_sub"
+        },
+        {
+            "name": "linksachter",
+            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.28:554/h264Preview_01_sub"
+        },
+        {
+            "name": "rechtsachter",
+            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.29:554/h264Preview_01_sub"
+        }
+    ]
+}

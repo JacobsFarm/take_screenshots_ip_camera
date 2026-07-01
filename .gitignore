@@ -1,0 +1,25 @@
+# Config met camerawachtwoorden - NIET uploaden
+config.json
+settings/config.json
+
+# Verzamelde data / screenshots - NIET uploaden
+data/
+images/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Conda
+*.conda
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
