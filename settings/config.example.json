@@ -6,43 +6,43 @@
     "jpeg_quality": 100,
     "cameras": [
         {
-            "name": "linksvoor",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.26:554/h264Preview_01_sub",
+            "name": "left_front",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.26:554/h264Preview_01_sub",
             "enabled": true
         },
         {
-            "name": "rechtsvoor",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.27:554/h264Preview_01_sub",
+            "name": "right_front",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.27:554/h264Preview_01_sub",
             "enabled": true
         },
         {
-            "name": "linksachter",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.28:554/h264Preview_01_sub",
+            "name": "left_back",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.28:554/h264Preview_01_sub",
             "enabled": true
         },
         {
-            "name": "rechtsachter",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.29:554/h264Preview_01_sub",
+            "name": "right_back",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.29:554/h264Preview_01_sub",
             "enabled": true
         },
         {
-            "name": "midden",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.30:554/h264Preview_01_sub",
+            "name": "center",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.30:554/h264Preview_01_sub",
             "enabled": false
         },
         {
-            "name": "ingang",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.31:554/h264Preview_01_sub",
+            "name": "entrance",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.31:554/h264Preview_01_sub",
             "enabled": false
         },
         {
-            "name": "voerhek",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.32:554/h264Preview_01_sub",
+            "name": "feed_fence",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.32:554/h264Preview_01_sub",
             "enabled": false
         },
         {
-            "name": "drinkbak",
-            "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.33:554/h264Preview_01_sub",
+            "name": "water_trough",
+            "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.33:554/h264Preview_01_sub",
             "enabled": false
         }
     ]

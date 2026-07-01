@@ -1,8 +1,8 @@
-# Config met camerawachtwoorden - NIET uploaden
+# Config with camera passwords - DO NOT upload
 settings/config.json
 config.json
 
-# Verzamelde data / screenshots - NIET uploaden
+# Collected data / screenshots - DO NOT upload
 data/
 images/
 

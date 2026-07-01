@@ -1,21 +1,21 @@
 # RTSP Camera Screenshot Collector
 
-Neemt op een vast interval screenshots van een of meerdere RTSP-camera's en
-slaat deze op in de `data`-folder. Bedoeld om beelddata te verzamelen
-(bijvoorbeeld voor herkenning/identificatie).
+Takes screenshots from one or more RTSP cameras at a fixed interval and saves
+them to the `data` folder. Intended for collecting image data (for example for
+recognition/identification).
 
-## Installatie
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Vereist Python 3 met `opencv-python`.
+Requires Python 3 with `opencv-python`.
 
-## Configuratie
+## Configuration
 
-1. Kopieer `settings/config.example.json` naar `settings/config.json`.
-2. Vul je eigen gegevens in.
+1. Copy `settings/config.example.json` to `settings/config.json`.
+2. Fill in your own details.
 
 ```json
 {
@@ -25,60 +25,60 @@ Vereist Python 3 met `opencv-python`.
     "data_folder": "data",
     "jpeg_quality": 100,
     "cameras": [
-        { "name": "linksvoor",  "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.26:554/h264Preview_01_sub", "enabled": true },
-        { "name": "rechtsvoor", "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.27:554/h264Preview_01_sub", "enabled": false }
+        { "name": "left_front",  "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.26:554/h264Preview_01_sub", "enabled": true },
+        { "name": "right_front", "rtsp_stream": "rtsp://admin:PASSWORD@192.168.178.27:554/h264Preview_01_sub", "enabled": false }
     ]
 }
 ```
 
-| Veld | Betekenis |
-|------|-----------|
-| `project_name` | Prefix vooraan elke bestandsnaam (bijv. `afkalfhok`). |
-| `screenshot_interval` | Interval tussen momenten, in seconden. |
-| `storage_mode` | `flat` of `per_moment` (zie hieronder). |
-| `data_folder` | Map waarin opgeslagen wordt (standaard `data`). |
-| `jpeg_quality` | JPEG-kwaliteit 0-100 (100 = beste). |
-| `cameras[].name` | Cameranaam/plek, komt in de bestandsnaam (bijv. `linksvoor`). |
-| `cameras[].rtsp_stream` | De RTSP-URL van de camera. |
-| `cameras[].enabled` | `true` = camera actief, `false` = camera overslaan. Optioneel (standaard `true`). |
+| Field | Meaning |
+|-------|---------|
+| `project_name` | Prefix at the start of every filename (e.g. `afkalfhok`). |
+| `screenshot_interval` | Interval between moments, in seconds. |
+| `storage_mode` | `flat` or `per_moment` (see below). |
+| `data_folder` | Folder to save into (default `data`). |
+| `jpeg_quality` | JPEG quality 0-100 (100 = best). |
+| `cameras[].name` | Camera name/location, used in the filename (e.g. `left_front`). |
+| `cameras[].rtsp_stream` | The RTSP URL of the camera. |
+| `cameras[].enabled` | `true` = camera active, `false` = skip camera. Optional (default `true`). |
 
-### Opslagmodi
+### Storage modes
 
-- **`flat`** — alle screenshots los bij elkaar in `data/`:
+- **`flat`** — all screenshots together in `data/`:
   ```
-  data/afkalfhok_linksvoor_20260701_143005.jpg
-  data/afkalfhok_rechtsvoor_20260701_143005.jpg
-  ```
-
-- **`per_moment`** — per moment een submap met daarin alle camera's van dat moment:
-  ```
-  data/afkalfhok_20260701_143005/afkalfhok_linksvoor_20260701_143005.jpg
-  data/afkalfhok_20260701_143005/afkalfhok_rechtsvoor_20260701_143005.jpg
+  data/afkalfhok_left_front_20260701_143005.jpg
+  data/afkalfhok_right_front_20260701_143005.jpg
   ```
 
-### Bestandsnaam
+- **`per_moment`** — one subfolder per moment containing all cameras for that moment:
+  ```
+  data/afkalfhok_20260701_143005/afkalfhok_left_front_20260701_143005.jpg
+  data/afkalfhok_20260701_143005/afkalfhok_right_front_20260701_143005.jpg
+  ```
+
+### Filename
 
 ```
-<project>_<camera>_<JJJJMMDD>_<UUMMSS>.jpg
-afkalfhok_linksvoor_20260701_143005.jpg
+<project>_<camera>_<YYYYMMDD>_<HHMMSS>.jpg
+afkalfhok_left_front_20260701_143005.jpg
 ```
 
-## Gebruik
+## Usage
 
 ```bash
 python take_screenshots.py
 ```
 
-Standaard leest het script `settings/config.json`. Met een ander config-bestand:
+By default the script reads `settings/config.json`. To use a different config file:
 
 ```bash
-python take_screenshots.py pad/naar/andere_config.json
+python take_screenshots.py path/to/other_config.json
 ```
 
-Het script test eerst alle verbindingen en begint daarna met het maken van
-screenshots. Stop met `Ctrl+C`.
+The script first tests all connections and then starts taking screenshots.
+Stop with `Ctrl+C`.
 
-## Belangrijk
+## Important
 
-`settings/config.json` (met camerawachtwoorden) en de `data/`-map worden **niet**
-naar GitHub geüpload — zie `.gitignore`.
+`settings/config.json` (with camera passwords) and the `data/` folder are **not**
+uploaded to GitHub — see `.gitignore`.
