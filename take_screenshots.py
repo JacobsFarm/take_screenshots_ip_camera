@@ -63,8 +63,18 @@ def load_config(path):
         if not cam.get("name") or not cam.get("rtsp_stream"):
             print(f"❌ Camera {i} mist een 'name' of 'rtsp_stream' in config.json.")
             sys.exit(1)
+        cam.setdefault("enabled", True)
+
+    if not enabled_cameras(cfg):
+        print("❌ Geen enkele camera staat op 'enabled': true in config.json.")
+        sys.exit(1)
 
     return cfg
+
+
+def enabled_cameras(cfg):
+    """Geef alleen de ingeschakelde camera's terug."""
+    return [cam for cam in cfg["cameras"] if cam.get("enabled", True)]
 
 
 def data_dir(cfg):
@@ -130,8 +140,9 @@ def capture_moment(cfg):
         target = data_dir(cfg)
     os.makedirs(target, exist_ok=True)
 
+    cams = enabled_cameras(cfg)
     saved = 0
-    for cam in cfg["cameras"]:
+    for cam in cams:
         frame = capture_camera(cam, quality)
         if frame is None:
             print(f"    ⚠️  Geen beeld van '{cam['name']}'")
@@ -142,25 +153,28 @@ def capture_moment(cfg):
         print(f"    💾 {filename}")
         saved += 1
 
-    print(f"  Moment {timestamp}: {saved}/{len(cfg['cameras'])} screenshots opgeslagen.")
+    print(f"  Moment {timestamp}: {saved}/{len(cams)} screenshots opgeslagen.")
     return saved
 
 
 def main():
     cfg = load_config(CONFIG_PATH)
 
+    cams = enabled_cameras(cfg)
+    disabled = len(cfg["cameras"]) - len(cams)
+
     print("RTSP Screenshot Collector")
     print("=" * 50)
     print(f"Project      : {cfg['project_name']}")
-    print(f"Camera's     : {len(cfg['cameras'])}")
+    print(f"Camera's aan : {len(cams)}" + (f" ({disabled} uitgeschakeld)" if disabled else ""))
     print(f"Interval     : {cfg['screenshot_interval']} s")
     print(f"Opslagmodus  : {cfg['storage_mode']}")
     print(f"Data-folder  : {data_dir(cfg)}")
     print("=" * 50)
 
-    # Verbindingen testen
+    # Verbindingen testen (alleen ingeschakelde camera's)
     print("\nVerbindingen testen:")
-    ok = [test_camera(cam) for cam in cfg["cameras"]]
+    ok = [test_camera(cam) for cam in cams]
     if not any(ok):
         print("\n❌ Geen enkele camera bereikbaar. Controleer config.json en het netwerk.")
         sys.exit(1)

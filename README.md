@@ -25,8 +25,8 @@ Vereist Python 3 met `opencv-python`.
     "data_folder": "data",
     "jpeg_quality": 100,
     "cameras": [
-        { "name": "linksvoor",  "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.26:554/h264Preview_01_sub" },
-        { "name": "rechtsvoor", "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.27:554/h264Preview_01_sub" }
+        { "name": "linksvoor",  "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.26:554/h264Preview_01_sub", "enabled": true },
+        { "name": "rechtsvoor", "rtsp_stream": "rtsp://admin:WACHTWOORD@192.168.178.27:554/h264Preview_01_sub", "enabled": false }
     ]
 }
 ```
@@ -40,6 +40,7 @@ Vereist Python 3 met `opencv-python`.
 | `jpeg_quality` | JPEG-kwaliteit 0-100 (100 = beste). |
 | `cameras[].name` | Cameranaam/plek, komt in de bestandsnaam (bijv. `linksvoor`). |
 | `cameras[].rtsp_stream` | De RTSP-URL van de camera. |
+| `cameras[].enabled` | `true` = camera actief, `false` = camera overslaan. Optioneel (standaard `true`). |
 
 ### Opslagmodi
 
