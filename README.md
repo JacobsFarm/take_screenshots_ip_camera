@@ -1,7 +1,13 @@
 # RTSP Camera Screenshot Collector
 
 Takes screenshots from one or more RTSP cameras at a fixed interval and saves
-them to the `data` folder. Intended for collecting image data 
+them to the `data` folder. Intended for collecting image data.
+
+Each camera stays open in a background thread that continuously reads frames and
+keeps the most recent one in memory. When the interval elapses, the latest frame
+of every camera is grabbed at once, so all screenshots are taken simultaneously
+and are the frames closest to that moment (no reconnect delay, no stale buffered
+frames). Cameras that drop out reconnect automatically.
 
 ## Installation
 
@@ -76,6 +82,33 @@ python take_screenshots.py path/to/other_config.json
 
 The script first tests all connections and then starts taking screenshots.
 Stop with `Ctrl+C`.
+
+## Reorganizing existing data
+
+`storage_mode` only affects newly saved screenshots. To convert data you already
+collected between the two layouts (in either direction), use `reorganize_data.py`:
+
+```bash
+python reorganize_data.py flat                 # move -> flat, in-place
+python reorganize_data.py per_moment           # move -> per_moment, in-place
+python reorganize_data.py flat --copy          # copy instead of move (source kept)
+python reorganize_data.py per_moment --output E:/out   # write result to a separate folder
+python reorganize_data.py flat --copy --output E:/out
+python reorganize_data.py flat --dry-run       # preview, change nothing
+```
+
+| Option | Meaning |
+|--------|---------|
+| `--move` | Move files (default). |
+| `--copy` | Copy files instead of moving; the source stays untouched. |
+| `--output <folder>` | Write the result to a separate folder (default: the data folder itself). |
+| `--dry-run` | Show what would happen without changing anything. |
+
+It groups files by the timestamp in their filename, so it works regardless of
+underscores in project or camera names. It reads `settings/config.json` to find
+the data folder and project name (pass a different config path as a second
+argument if needed). When moving in-place it also removes the empty subfolders
+afterwards.
 
 ## Important
 
