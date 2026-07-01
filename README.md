@@ -14,7 +14,7 @@ Vereist Python 3 met `opencv-python`.
 
 ## Configuratie
 
-1. Kopieer `config.example.json` naar `config.json`.
+1. Kopieer `settings/config.example.json` naar `settings/config.json`.
 2. Vul je eigen gegevens in.
 
 ```json
@@ -68,10 +68,10 @@ afkalfhok_linksvoor_20260701_143005.jpg
 python take_screenshots.py
 ```
 
-Of met een ander config-bestand:
+Standaard leest het script `settings/config.json`. Met een ander config-bestand:
 
 ```bash
-python take_screenshots.py mijn_config.json
+python take_screenshots.py pad/naar/andere_config.json
 ```
 
 Het script test eerst alle verbindingen en begint daarna met het maken van
@@ -79,5 +79,5 @@ screenshots. Stop met `Ctrl+C`.
 
 ## Belangrijk
 
-`config.json` (met camerawachtwoorden) en de `data/`-map worden **niet** naar
-GitHub geüpload — zie `.gitignore`.
+`settings/config.json` (met camerawachtwoorden) en de `data/`-map worden **niet**
+naar GitHub geüpload — zie `.gitignore`.

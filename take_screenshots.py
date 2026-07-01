@@ -23,7 +23,7 @@ import json
 from datetime import datetime
 
 # Pad naar de configuratie (kan overschreven worden met een argument)
-CONFIG_PATH = sys.argv[1] if len(sys.argv) > 1 else "config.json"
+CONFIG_PATH = sys.argv[1] if len(sys.argv) > 1 else "settings/config.json"
 
 # Basis-map van dit script, zodat relatieve paden altijd kloppen
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +36,7 @@ def load_config(path):
 
     if not os.path.exists(path):
         print(f"❌ Config niet gevonden: {path}")
-        print("   Kopieer config.example.json naar config.json en vul je gegevens in.")
+        print("   Kopieer settings/config.example.json naar settings/config.json en vul je gegevens in.")
         sys.exit(1)
 
     with open(path, "r", encoding="utf-8") as f:
