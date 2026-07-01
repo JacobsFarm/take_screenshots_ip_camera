@@ -21,6 +21,7 @@ import os
 import sys
 import json
 from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
 
 # Path to the configuration (can be overridden with an argument)
 CONFIG_PATH = sys.argv[1] if len(sys.argv) > 1 else "settings/config.json"
@@ -127,7 +128,7 @@ def capture_camera(cam, quality):
 
 
 def capture_moment(cfg):
-    """Take a screenshot from all cameras for this moment."""
+    """Take a screenshot from all cameras for this moment (in parallel)."""
     now = datetime.now()
     timestamp = now.strftime("%Y%m%d_%H%M%S")
     project = cfg["project_name"]
@@ -141,9 +142,15 @@ def capture_moment(cfg):
     os.makedirs(target, exist_ok=True)
 
     cams = enabled_cameras(cfg)
+
+    # Grab a frame from every camera at the same time using one thread per camera,
+    # so all screenshots are taken simultaneously instead of one after another.
+    with ThreadPoolExecutor(max_workers=len(cams)) as pool:
+        frames = list(pool.map(lambda c: (c, capture_camera(c, quality)), cams))
+
+    # Writing to disk afterwards keeps the actual capture moment aligned.
     saved = 0
-    for cam in cams:
-        frame = capture_camera(cam, quality)
+    for cam, frame in frames:
         if frame is None:
             print(f"    ⚠️  No image from '{cam['name']}'")
             continue

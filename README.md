@@ -1,8 +1,7 @@
 # RTSP Camera Screenshot Collector
 
 Takes screenshots from one or more RTSP cameras at a fixed interval and saves
-them to the `data` folder. Intended for collecting image data (for example for
-recognition/identification).
+them to the `data` folder. Intended for collecting image data 
 
 ## Installation
 
@@ -19,7 +18,7 @@ Requires Python 3 with `opencv-python`.
 
 ```json
 {
-    "project_name": "afkalfhok",
+    "project_name": "detection",
     "screenshot_interval": 30,
     "storage_mode": "flat",
     "data_folder": "data",
@@ -33,7 +32,7 @@ Requires Python 3 with `opencv-python`.
 
 | Field | Meaning |
 |-------|---------|
-| `project_name` | Prefix at the start of every filename (e.g. `afkalfhok`). |
+| `project_name` | Prefix at the start of every filename (e.g. `detection`). |
 | `screenshot_interval` | Interval between moments, in seconds. |
 | `storage_mode` | `flat` or `per_moment` (see below). |
 | `data_folder` | Folder to save into (default `data`). |
@@ -60,7 +59,7 @@ Requires Python 3 with `opencv-python`.
 
 ```
 <project>_<camera>_<YYYYMMDD>_<HHMMSS>.jpg
-afkalfhok_left_front_20260701_143005.jpg
+detection_left_front_20260701_143005.jpg
 ```
 
 ## Usage
