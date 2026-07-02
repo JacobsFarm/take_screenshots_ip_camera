@@ -110,6 +110,83 @@ the data folder and project name (pass a different config path as a second
 argument if needed). When moving in-place it also removes the empty subfolders
 afterwards.
 
+## Random sample
+
+To grab a random selection of X images (for labeling, a test set, etc.), use
+`random_sample.py`. It finds images whether they are stored `flat` or inside
+`per_moment` subfolders (searched recursively) and copies (or moves) them into
+an output folder. Edit the SETTINGS block at the top and run:
+
+```bash
+python random_sample.py
+```
+
+Or override from the command line:
+
+```bash
+python random_sample.py 50                     # 50 random images
+python random_sample.py 100 --output E:/sample # to a specific folder
+python random_sample.py 50 --move              # move instead of copy
+python random_sample.py 50 --seed 42           # reproducible selection
+python random_sample.py 50 --dry-run           # preview, change nothing
+```
+
+| Option | Meaning |
+|--------|---------|
+| `COUNT` / positional number | How many images to pick. |
+| `--copy` | Copy files (default). |
+| `--move` | Move files out of the data folder. |
+| `--output <folder>` | Destination folder for the sample. |
+| `--seed <int>` | Fixed random seed (same selection every run). |
+| `--dry-run` | Show what would be picked without changing anything. |
+
+## Private masks (hiding parts of the view)
+
+Each camera has a fixed perspective, so you can define black shapes over the areas
+you do not want to share (a "private mask"). Shapes are polygons made of points,
+so you can cover irregular areas precisely. This is a two-step workflow:
+
+**1. Define the masks — `mask_editor.py`** (small customtkinter GUI):
+
+```bash
+python mask_editor.py
+```
+
+- Pick a camera from the dropdown.
+- Load a frame: **Grab from camera** (live RTSP) or **Load image...**, or the
+  newest saved image for that camera is loaded automatically.
+- **Click** to place the points of a polygon. **Double-click** to finish the
+  shape. **Right-click** inside a finished shape to delete it (or right-click
+  while drawing to remove the last point). `Esc` cancels the current shape.
+- **Save** writes the shapes to `settings/masks.json`.
+
+Shapes are stored as polygons of normalized points (0..1) per camera, so they
+stay correct at any resolution.
+
+**2. Export masked copies — `export_masked.py`**:
+
+```bash
+python export_masked.py                 # -> export/, structure preserved
+python export_masked.py --output E:/out # to a specific folder
+python export_masked.py --input sample  # mask the random sample instead of data/
+python export_masked.py --flat          # ignore subfolders, write flat
+python export_masked.py --dry-run       # preview, write nothing
+```
+
+It reads `settings/masks.json`, fills a solid black polygon into the masked areas
+of each camera and writes the copies to the output folder. The camera of each image
+is detected from its filename, so it works for both `flat` and `per_moment`
+layouts. Images without a mask are exported unchanged. By default it reads the
+data folder; point `--input` at another folder (e.g. `sample`) to mask a random
+sample instead.
+
+| Option | Meaning |
+|--------|---------|
+| `INPUT` / `--input <folder>` | Source folder to read from (default: the data folder). |
+| `OUTPUT` / `--output <folder>` | Destination folder (default `export`). |
+| `PRESERVE_STRUCTURE` / `--flat` / `--keep-structure` | Keep per_moment subfolders or write flat. |
+| `--dry-run` | Show what would happen without writing. |
+
 ## Important
 
 `settings/config.json` (with camera passwords) and the `data/` folder are **not**

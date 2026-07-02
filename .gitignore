@@ -5,6 +5,9 @@ config.json
 # Collected data / screenshots - DO NOT upload
 data/
 images/
+sample/
+Sample/
+export/
 
 # Python
 __pycache__/
