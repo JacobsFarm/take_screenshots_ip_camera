@@ -2,6 +2,9 @@
 settings/config.json
 config.json
 
+# Personal private masks - DO NOT upload (masks.example.json IS shared)
+settings/masks.json
+
 # Collected data / screenshots - DO NOT upload
 data/
 images/

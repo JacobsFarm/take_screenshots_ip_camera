@@ -189,5 +189,8 @@ sample instead.
 
 ## Important
 
-`settings/config.json` (with camera passwords) and the `data/` folder are **not**
-uploaded to GitHub — see `.gitignore`.
+`settings/config.json` (with camera passwords), your personal
+`settings/masks.json`, and the `data/`, `sample/` and `export/` folders are
+**not** uploaded to GitHub — see `.gitignore`. The shared example files
+(`settings/config.example.json`, `settings/masks.example.json`) are committed as
+templates; copy them and fill in your own details.
